@@ -8,72 +8,74 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080e19;color:#e5e7eb;font-family:Arial,sans-serif}
-header{padding:16px;background:#111c30;border-bottom:1px solid #293950}
-h1{font-size:22px;margin:0 0 7px}
+header{padding:13px 15px;background:#111c30;border-bottom:1px solid #293950}
+h1{font-size:20px;margin:0 0 5px}
 small,.muted{color:#94a3b8}
-main{max-width:1100px;margin:auto;padding:12px}
-.panel{background:#111c30;border:1px solid #293950;border-radius:12px;padding:13px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;gap:10px;margin:9px 0;flex-wrap:wrap}
-.status{padding:10px;border-radius:8px;background:#1e293b;margin-top:10px}
+main{max-width:1100px;margin:auto;padding:10px}
+.panel{background:#111c30;border:1px solid #293950;border-radius:10px;padding:11px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.status{padding:8px;background:#1e293b;border-radius:7px;margin-top:8px;font-size:13px}
+button{border:0;border-radius:7px;padding:10px 14px;background:#2563eb;color:white;font-weight:bold;margin:7px 5px 0 0}
+.stop{background:#475569}
+#pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:4px;margin-top:10px}
+.pair{padding:7px 5px;background:#1e293b;border:1px solid #293950;border-radius:5px;text-align:center;font-size:12px;min-width:0}
+.pair.active{background:#164e9b;border-color:#60a5fa;color:white}
+.pair.signal{background:#991b1b;border-color:#fb7185;color:white}
+#signal{font-size:21px;font-weight:bold;margin:8px 0}
+#chart{width:100%;height:330px;display:block;background:#080e19;border-radius:7px}
+#details{font-size:13px;line-height:1.8}
+#history{max-height:120px;overflow:auto;font-size:12px;line-height:1.8}
 .green{color:#4ade80}.red{color:#fb7185}.yellow{color:#facc15}
-button{border:0;border-radius:8px;padding:12px 17px;background:#2563eb;color:white;font-weight:bold;margin:5px 5px 5px 0}
-button.stop{background:#475569}
-#pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px;margin-top:12px}
-.pair{padding:9px;background:#1e293b;border-radius:7px;font-size:13px}
-.pair.active{border:1px solid #60a5fa}
-.pair.signal{border:1px solid #4ade80}
-#chart{width:100%;height:330px;display:block;background:#080e19;border-radius:8px}
-#signal{font-size:21px;font-weight:bold;margin:12px 0}
-#details{line-height:1.8;font-size:14px}
-#history{max-height:180px;overflow:auto;font-size:13px;line-height:1.8}
-@media(max-width:600px){#chart{height:270px}h1{font-size:19px}}
+@media(max-width:600px){#chart{height:270px}#pairs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
 <h1>Patrick Pocket Signals</h1>
-<small>Scanner automat OTC · M1 + M10 · Payout 92%</small>
-<div id="connection" class="status yellow">Se conectează la server...</div>
+<small>Scanner automat OTC · M1 · M10 · Bollinger · Stochastic</small>
+<div id="connection" class="status yellow">Se conectează...</div>
 </header>
 
 <main>
 <section class="panel">
-<div class="row"><span>Perechi eligibile</span><b id="total">0</b></div>
-<div class="row"><span>Grup verificat</span><b id="group">-</b></div>
-<div class="row"><span>Pereche verificată acum</span><b id="current">-</b></div>
-<div class="row"><span>Fluxuri LIVE</span><b id="active">0 / 5</b></div>
-<div class="row"><span>Ultima actualizare</span><b id="updated">-</b></div>
-<div class="status" id="progress">Așteaptă pornirea scannerului.</div>
+<div class="top">
+<span>Perechi disponibile: <b id="total">0</b></span>
+<span>Payout: <b>92%</b></span>
+<span>Verificare: <b id="counter">0 / 0</b></span>
+</div>
+<div class="status" id="progress">Scanner oprit.</div>
+<div id="pairs"></div>
 <button id="start">PORNEȘTE SCANNERUL</button>
 <button id="stop" class="stop">OPREȘTE</button>
 <button id="sound" class="stop">ACTIVEAZĂ SUNETUL</button>
-<div class="muted">Toate perechile valutare OTC cu payout exact 92% sunt selectate automat.</div>
-<div id="pairs"></div>
 </section>
 
 <section class="panel">
-<div class="row"><b>CONFIGURAȚIE DETECTATĂ</b><span id="pairname">Nicio configurație</span></div>
-<div id="signal" class="yellow">Se caută configurații...</div>
-<div id="details" class="muted">Graficul perechii va apărea aici când scannerul identifică o configurație.</div>
+<div class="top">
+<b>CONFIGURAȚIE DETECTATĂ</b>
+<span id="pairname">Nicio configurație</span>
+</div>
+<div id="signal" class="yellow">Se așteaptă analiza...</div>
+<div id="details" class="muted">Graficul va apărea aici când este identificată o configurație.</div>
 <canvas id="chart"></canvas>
-<div class="muted">Grafic M1 · Bollinger 20/2 · Stochastic 14,3,3 · Niveluri swing</div>
+<div class="muted">Lumânări M1 · Bollinger 20/2 · Stochastic 14,3,3 · Niveluri swing</div>
 </section>
 
 <section class="panel">
-<b>Istoric alerte</b>
-<div id="history">Nu există alerte încă.</div>
+<b>Ultimele alerte</b>
+<div id="history">Nu există alerte.</div>
 </section>
 </main>
 
 <script>
 const API="https://patrick-pocket-signals-api.patrickcotrau10.workers.dev";
-const MAX=5;
-const GROUP_SECONDS=60;
-let symbols=[],groups=[],groupIndex=0,streams={},data={};
-let running=false,rotation=null,activeSignal=null,seen={};
-let soundOn=false,lastSignalTime=0;
+const DELAY=1500;
+let symbols=[],index=0,running=false,timer=null;
+let candles={},signalPair=null,signalData=null,chartPair=null;
+let soundOn=false,seen={};
 
 const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(Number(n))?Number(n).toFixed(5):"-";
 
 async function getJSON(path){
  const r=await fetch(API+path,{cache:"no-store"});
@@ -81,67 +83,56 @@ async function getJSON(path){
  return r.json();
 }
 
-function eligible(s){
+function valid(s){
  return s.market==="otc"&&s.broker==="pocketoption"&&
  s.live===true&&s.payout?.active===true&&
- Number(s.payout?.value)===92;
+ Number(s.payout.value)===92;
 }
 
-function nameOf(symbol){
- return symbols.find(x=>x.symbol===symbol)?.name||symbol;
+function pairId(s){
+ return "p_"+s.replace(/[^a-z0-9]/gi,"_");
 }
 
-function makeGroups(){
- groups=[];
- for(let i=0;i<symbols.length;i+=MAX)
-  groups.push(symbols.slice(i,i+MAX));
+function pairName(s){
+ return symbols.find(x=>x.symbol===s)?.name||s;
 }
 
 async function loadSymbols(){
- try{
-  const r=await getJSON("/api/symbols");
-  symbols=(r.symbols||[]).filter(eligible);
-  makeGroups();
-  $("total").textContent=symbols.length;
-  $("connection").textContent="Conectat. "+symbols.length+" perechi OTC cu payout 92%.";
-  $("connection").className="status green";
-  renderPairs();
-  return symbols.length>0;
- }catch(e){
-  $("connection").textContent="Eroare: "+e.message;
-  $("connection").className="status red";
-  return false;
- }
-}
-
-function renderPairs(){
+ const r=await getJSON("/api/symbols");
+ symbols=(r.symbols||[]).filter(valid);
+ $("total").textContent=symbols.length;
  $("pairs").innerHTML="";
  symbols.forEach(s=>{
   const d=document.createElement("div");
   d.className="pair";
-  d.id="p_"+s.symbol.replace(/[^a-z0-9]/gi,"_");
-  d.textContent=s.name+" · 92%";
+  d.id=pairId(s.symbol);
+  d.textContent=s.name;
   $("pairs").appendChild(d);
  });
+ if(!symbols.length)throw Error("Nu există perechi eligibile cu payout 92%.");
+ $("connection").textContent="Conectat · "+symbols.length+" perechi eligibile.";
+ $("connection").className="status green";
 }
 
-function markPairs(){
- symbols.forEach(s=>{
-  const el=$("p_"+s.symbol.replace(/[^a-z0-9]/gi,"_"));
-  if(!el)return;
-  el.classList.toggle("active",groups[groupIndex]?.some(x=>x.symbol===s.symbol));
-  el.classList.toggle("signal",activeSignal?.symbol===s.symbol);
- });
+function markCurrent(symbol){
+ document.querySelectorAll(".pair").forEach(x=>x.classList.remove("active"));
+ if(symbol&&$(pairId(symbol)))$(pairId(symbol)).classList.add("active");
 }
 
-function avg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
+function markSignal(symbol){
+ document.querySelectorAll(".pair").forEach(x=>x.classList.remove("signal"));
+ if(symbol&&$(pairId(symbol)))$(pairId(symbol)).classList.add("signal");
+}
 
-function bands(c){
- return c.map((x,i)=>{
+function average(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
+
+function bollinger(c){
+ return c.map((v,i)=>{
   if(i<19)return null;
-  const a=c.slice(i-19,i+1).map(z=>z.close);
-  const m=avg(a),sd=Math.sqrt(avg(a.map(v=>(v-m)**2)));
-  return {upper:m+2*sd,middle:m,lower:m-2*sd};
+  const a=c.slice(i-19,i+1).map(x=>x.close);
+  const mid=average(a);
+  const sd=Math.sqrt(average(a.map(x=>(x-mid)**2)));
+  return {upper:mid+2*sd,mid,lower:mid-2*sd};
  });
 }
 
@@ -150,325 +141,263 @@ function stochastic(c){
  for(let i=0;i<c.length;i++){
   if(i<13){raw.push(50);continue}
   const a=c.slice(i-13,i+1);
-  const lo=Math.min(...a.map(x=>x.low));
   const hi=Math.max(...a.map(x=>x.high));
+  const lo=Math.min(...a.map(x=>x.low));
   raw.push(hi===lo?50:100*(c[i].close-lo)/(hi-lo));
  }
- const k=raw.map((v,i)=>i<2?v:avg(raw.slice(i-2,i+1)));
- const d=k.map((v,i)=>i<2?v:avg(k.slice(i-2,i+1)));
+ const k=raw.map((v,i)=>i<2?v:average(raw.slice(i-2,i+1)));
+ const d=k.map((v,i)=>i<2?v:average(k.slice(i-2,i+1)));
  return {k:k.at(-1),d:d.at(-1),ks:k,ds:d};
 }
 
-function pivots(c){
+function levels(c){
  const highs=[],lows=[];
  for(let i=2;i<c.length-2;i++){
-  const a=c[i];
-  if(a.high>Math.max(c[i-2].high,c[i-1].high,c[i+1].high,c[i+2].high))highs.push(a.high);
-  if(a.low<Math.min(c[i-2].low,c[i-1].low,c[i+1].low,c[i+2].low))lows.push(a.low);
+  if(c[i].high>Math.max(c[i-1].high,c[i-2].high,c[i+1].high,c[i+2].high))highs.push(c[i].high);
+  if(c[i].low<Math.min(c[i-1].low,c[i-2].low,c[i+1].low,c[i+2].low))lows.push(c[i].low);
  }
  return {resistance:highs.at(-1),support:lows.at(-1)};
 }
 
-function aggregate10(c){
- const out={};
- c.forEach(x=>{
-  const t=Math.floor(x.time/600)*600;
-  if(!out[t])out[t]={time:t,open:x.open,high:x.high,low:x.low,close:x.close};
+function makeM10(c){
+ const map={};
+ c.forEach(v=>{
+  const t=Math.floor(v.time/600)*600;
+  if(!map[t])map[t]={time:t,open:v.open,high:v.high,low:v.low,close:v.close};
   else{
-   out[t].high=Math.max(out[t].high,x.high);
-   out[t].low=Math.min(out[t].low,x.low);
-   out[t].close=x.close;
+   map[t].high=Math.max(map[t].high,v.high);
+   map[t].low=Math.min(map[t].low,v.low);
+   map[t].close=v.close;
   }
  });
- return Object.values(out);
+ return Object.values(map);
 }
 
-function analyse(symbol){
- const c=data[symbol]||[];
+function analyse(c){
  if(c.length<25)return null;
- const bb=bands(c),st=stochastic(c),levels=pivots(c);
+ const bb=bollinger(c),st=stochastic(c),lv=levels(c);
  const b=bb.at(-1),last=c.at(-1);
+ const recent=c.slice(-7);
  if(!b)return null;
 
- const recent=c.slice(-7);
- const up=last.close>recent[0].open;
- const down=last.close<recent[0].open;
+ const start=recent[0].open;
+ const width=b.upper-b.lower;
+ if(width<=0)return null;
+
+ const move=last.close-start;
+ const strong=Math.abs(move)>=width*.40;
+ const up=move>0,down=move<0;
  const opposite=recent.slice(1).filter(x=>up?x.close<x.open:x.close>x.open).length;
  const grade=opposite===0?"HIGH":opposite===1?"MEDIUM":opposite===2?"LOW":"VERY LOW";
- const width=b.upper-b.lower;
- const move=Math.abs(last.close-recent[0].open);
- const strong=width>0&&move>width*.40;
+
+ const touchedLow=recent.some((x,i)=>x.low<=bb[c.length-7+i]?.lower*1.003);
+ const touchedHigh=recent.some((x,i)=>x.high>=bb[c.length-7+i]?.upper*.997);
  const nearUpper=last.close>=b.upper-width*.15;
  const nearLower=last.close<=b.lower+width*.15;
- const nearR=levels.resistance&&Math.abs(last.close-levels.resistance)<width*.15;
- const nearS=levels.support&&Math.abs(last.close-levels.support)<width*.15;
+ const nearR=lv.resistance&&Math.abs(last.close-lv.resistance)<width*.15;
+ const nearS=lv.support&&Math.abs(last.close-lv.support)<width*.15;
 
- let direction="ÎN ANALIZĂ",reason="Configurație incompletă";
- if(up&&strong&&(nearUpper||nearR)&&st.k>st.d){
+ let direction=null,reason="";
+ if(up&&strong&&(touchedLow||recent[0].low<=bb[c.length-7]?.lower*1.003)&&
+  (nearUpper||nearR)&&st.k>st.d&&st.k>=70){
   direction="POSIBIL SELL";
-  reason=nearR?"Aproape de rezistență":"Aproape de banda superioară";
+  reason=nearR?"Apropiere de rezistență":"Apropiere de banda superioară";
  }
- if(down&&strong&&(nearLower||nearS)&&st.k<st.d){
+ if(down&&strong&&(touchedHigh||recent[0].high>=bb[c.length-7]?.upper*.997)&&
+  (nearLower||nearS)&&st.k<st.d&&st.k<=30){
   direction="POSIBIL BUY";
-  reason=nearS?"Aproape de suport":"Aproape de banda inferioară";
+  reason=nearS?"Apropiere de suport":"Apropiere de banda inferioară";
  }
 
- const m10=aggregate10(c);
- const s10=m10.length>=14?stochastic(m10):null;
- return {direction,reason,grade,opposite,last,bb,b,st,levels,m10:s10};
+ const m10=makeM10(c);
+ const st10=m10.length>=14?stochastic(m10):null;
+ return {direction,reason,grade,opposite,last,bb,st,lv,st10};
 }
 
-function addHistory(msg){
- const el=document.createElement("div");
- el.textContent=new Date().toLocaleTimeString("ro-RO")+" · "+msg;
- if($("history").textContent==="Nu există alerte încă.")$("history").textContent="";
- $("history").prepend(el);
- while($("history").children.length>35)$("history").lastChild.remove();
+function addHistory(message){
+ if($("history").textContent==="Nu există alerte.")$("history").textContent="";
+ const d=document.createElement("div");
+ d.textContent=new Date().toLocaleTimeString("ro-RO")+" · "+message;
+ $("history").prepend(d);
+ while($("history").children.length>20)$("history").lastChild.remove();
 }
 
 function beep(){
  if(!soundOn)return;
  try{
-  const c=new (window.AudioContext||window.webkitAudioContext)();
-  const o=c.createOscillator(),g=c.createGain();
+  const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();
   o.connect(g);g.connect(c.destination);
   o.frequency.value=850;g.gain.value=.08;
-  o.start();o.stop(c.currentTime+.25);
+  o.start();o.stop(c.currentTime+.3);
  }catch(e){}
 }
 
-function notify(symbol,a){
+function alertSignal(symbol,a){
  const key=symbol+"_"+a.last.time+"_"+a.direction;
  if(seen[key])return;
  seen[key]=true;
- addHistory(nameOf(symbol)+" · "+a.direction+" · "+a.grade);
+ addHistory(pairName(symbol)+" · "+a.direction+" · "+a.grade);
  beep();
- if(navigator.vibrate)navigator.vibrate(180);
+ if(navigator.vibrate)navigator.vibrate(200);
  if("Notification" in window&&Notification.permission==="granted"){
   new Notification("Patrick Pocket Signals",{
-   body:nameOf(symbol)+" · "+a.direction+" · "+a.grade
+   body:pairName(symbol)+" · "+a.direction+" · "+a.grade
   });
  }
-}
-
-function drawChart(symbol){
- const c=data[symbol]||[];
- const canvas=$("chart"),ctx=canvas.getContext("2d");
- const w=canvas.clientWidth,h=canvas.clientHeight;
- const dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;
- ctx.scale(dpr,dpr);
- ctx.clearRect(0,0,w,h);
- if(c.length<20)return;
-
- const view=c.slice(-65),allBands=bands(c).slice(-65);
- const st=stochastic(c);
- const priceValues=[];
- view.forEach(x=>priceValues.push(x.high,x.low));
- allBands.forEach(x=>{if(x)priceValues.push(x.upper,x.lower)});
- let lo=Math.min(...priceValues),hi=Math.max(...priceValues);
- const pad=(hi-lo)*.12||.001;lo-=pad;hi+=pad;
- const top=12,bottom=h*.70,chartH=bottom-top;
- const y=v=>bottom-(v-lo)/(hi-lo)*chartH;
- const x=i=>8+i*(w-16)/view.length;
- const step=(w-16)/view.length;
-
- ctx.strokeStyle="#26344c";ctx.lineWidth=1;
- for(let i=0;i<5;i++){
-  const yy=top+i*chartH/4;
-  ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
- }
- function line(key,color){
-  ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.beginPath();
-  let started=false;
-  allBands.forEach((b,i)=>{
-   if(!b)return;
-   const yy=y(b[key]);
-   if(!started){ctx.moveTo(x(i),yy);started=true}
-   else ctx.lineTo(x(i),yy);
-  });
-  ctx.stroke();
- }
- line("upper","#f59e0b");
- line("middle","#64748b");
- line("lower","#f59e0b");
-
- view.forEach((v,i)=>{
-  const xx=x(i)+step*.15;
-  const up=v.close>=v.open;
-  ctx.strokeStyle=up?"#4ade80":"#fb7185";
-  ctx.fillStyle=ctx.strokeStyle;
-  ctx.beginPath();ctx.moveTo(xx+step*.35,y(v.high));ctx.lineTo(xx+step*.35,y(v.low));ctx.stroke();
-  const yy=Math.min(y(v.open),y(v.close));
-  const bh=Math.max(1,Math.abs(y(v.open)-y(v.close)));
-  ctx.fillRect(xx,yy,Math.max(2,step*.7),bh);
- });
-
- const split=h*.77;
- ctx.strokeStyle="#26344c";ctx.beginPath();ctx.moveTo(0,split);ctx.lineTo(w,split);ctx.stroke();
- ctx.fillStyle="#94a3b8";ctx.font="11px Arial";
- ctx.fillText("STOCHASTIC 14,3,3",8,split+14);
- const sy=v=>split+20+(100-v)*(h-split-28)/100;
- function stLine(arr,color){
-  ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();
-  const start=Math.max(0,arr.length-65);
-  arr.slice(start).forEach((v,i)=>{
-   const xx=x(i);
-   if(i===0)ctx.moveTo(xx,sy(v));else ctx.lineTo(xx,sy(v));
-  });
-  ctx.stroke();
- }
- stLine(st.ks,"#38bdf8");
- stLine(st.ds,"#facc15");
 }
 
 function showSignal(symbol,a){
- activeSignal={symbol,a};
- $("pairname").textContent=nameOf(symbol);
+ signalPair=symbol;
+ signalData=a;
+ chartPair=symbol;
+ $("pairname").textContent=pairName(symbol);
  $("signal").textContent=a.direction+" · "+a.grade;
- $("signal").className=a.direction.includes("BUY")?"green":a.direction.includes("SELL")?"red":"yellow";
- const fmt=v=>v==null?"-":Number(v).toFixed(5);
+ $("signal").className=a.direction.includes("BUY")?"green":"red";
  $("details").innerHTML=
   "Payout: 92%<br>"+
   "Preț: "+fmt(a.last.close)+"<br>"+
   "Lumânări opuse: "+a.opposite+"<br>"+
   "Stochastic K / D: "+a.st.k.toFixed(1)+" / "+a.st.d.toFixed(1)+"<br>"+
-  "Rezistență: "+fmt(a.levels.resistance)+"<br>"+
-  "Suport: "+fmt(a.levels.support)+"<br>"+
-  "Context M10 K / D: "+(a.m10?a.m10.k.toFixed(1)+" / "+a.m10.d.toFixed(1):"Date insuficiente")+"<br>"+
+  "Rezistență: "+fmt(a.lv.resistance)+"<br>"+
+  "Suport: "+fmt(a.lv.support)+"<br>"+
+  "Stochastic M10: "+(a.st10?a.st10.k.toFixed(1)+" / "+a.st10.d.toFixed(1):"Date insuficiente")+"<br>"+
   "Motiv: "+a.reason+"<br>"+
-  "<span class='muted'>Configurație orientativă. Nu reprezintă probabilitate de câștig.</span>";
- drawChart(symbol);
- markPairs();
- notify(symbol,a);
+  "<span class='muted'>Configurație tehnică, nu probabilitate de câștig.</span>";
+ markSignal(symbol);
+ draw(symbol);
+ alertSignal(symbol,a);
 }
 
-function scanGroup(){
- const found=[];
- Object.keys(streams).forEach(symbol=>{
-  const a=analyse(symbol);
-  if(a&&(a.direction.includes("BUY")||a.direction.includes("SELL"))){
-   found.push({symbol,a});
-  }
- });
- if(found.length){
-  found.sort((x,y)=>{
-   const rank={HIGH:4,MEDIUM:3,LOW:2,"VERY LOW":1};
-   return rank[y.a.grade]-rank[x.a.grade];
-  });
-  showSignal(found[0].symbol,found[0].a);
-  return true;
+function draw(symbol){
+ const c=candles[symbol]||[];
+ const canvas=$("chart"),ctx=canvas.getContext("2d");
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ if(c.length<20)return;
+ const view=c.slice(-65),bb=bollinger(c).slice(-65);
+ let vals=[];
+ view.forEach(x=>vals.push(x.high,x.low));
+ bb.forEach(x=>{if(x)vals.push(x.upper,x.lower)});
+ let lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.12||.001;
+ lo-=pad;hi+=pad;
+ const top=10,bottom=h*.69,ph=bottom-top;
+ const y=v=>bottom-(v-lo)/(hi-lo)*ph;
+ const x=i=>7+i*(w-14)/view.length,step=(w-14)/view.length;
+ ctx.strokeStyle="#26344c";
+ for(let i=0;i<5;i++){
+  const yy=top+i*ph/4;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
  }
- return false;
+ function band(key,color){
+  ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.beginPath();
+  let started=false;
+  bb.forEach((v,i)=>{
+   if(!v)return;
+   if(!started){ctx.moveTo(x(i),y(v[key]));started=true}
+   else ctx.lineTo(x(i),y(v[key]));
+  });ctx.stroke();
+ }
+ band("upper","#f59e0b");band("mid","#64748b");band("lower","#f59e0b");
+ view.forEach((v,i)=>{
+  const xx=x(i)+step*.15,up=v.close>=v.open;
+  ctx.strokeStyle=up?"#4ade80":"#fb7185";
+  ctx.fillStyle=ctx.strokeStyle;
+  ctx.beginPath();ctx.moveTo(xx+step*.35,y(v.high));ctx.lineTo(xx+step*.35,y(v.low));ctx.stroke();
+  const yy=Math.min(y(v.open),y(v.close));
+  ctx.fillRect(xx,yy,Math.max(2,step*.7),Math.max(1,Math.abs(y(v.open)-y(v.close))));
+ });
+ const st=stochastic(c),split=h*.76;
+ ctx.fillStyle="#94a3b8";ctx.font="11px Arial";
+ ctx.fillText("STOCHASTIC 14,3,3",7,split+12);
+ const sy=v=>split+18+(100-v)*(h-split-25)/100;
+ function stline(arr,color){
+  ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();
+  arr.slice(-65).forEach((v,i)=>{if(i===0)ctx.moveTo(x(i),sy(v));else ctx.lineTo(x(i),sy(v))});
+  ctx.stroke();
+ }
+ stline(st.ks,"#38bdf8");stline(st.ds,"#facc15");
 }
 
-async function startOne(symbol){
+async function scanOne(){
+ if(!running)return;
+ if(!symbols.length){stop();return}
+ const s=symbols[index%symbols.length];
+ index=(index+1)%symbols.length;
+ markCurrent(s.symbol);
+ $("counter").textContent=index+" / "+symbols.length;
+ $("progress").textContent="Analizează acum: "+s.name;
  try{
-  const r=await getJSON("/api/candles?symbol="+encodeURIComponent(symbol)+"&tf=1m&limit=300");
-  if(!r.ok||r.market!=="otc"||r.broker!=="pocketoption"||
-   r.payout?.active!==true||Number(r.payout?.value)!==92){
-   addHistory(nameOf(symbol)+" · Nu mai are payout 92%.");
+  const r=await getJSON("/api/candles?symbol="+encodeURIComponent(s.symbol)+"&tf=1m&limit=100");
+  if(r.market!=="otc"||r.broker!=="pocketoption"||
+   Number(r.payout?.value)!==92||r.payout?.active!==true){
+   $("progress").textContent=s.name+" exclusă: payout diferit de 92%.";
    return;
   }
-  data[symbol]=(r.candles||[]).filter(x=>Number.isFinite(x.close));
-  const es=new EventSource(API+"/api/stream?symbol="+encodeURIComponent(symbol));
-  streams[symbol]=es;
-  es.onmessage=e=>{
-   try{
-    const v=JSON.parse(e.data);
-    if(Number(v.payout)!==92){
-     es.close();delete streams[symbol];
-     addHistory(nameOf(symbol)+" · Payout modificat. Pereche exclusă.");
-     return;
-    }
-    const c=data[symbol]||[],t=Number(v.time);
-    let last=c.at(-1);
-    if(last&&last.time===t){
-     last.high=Math.max(last.high,Number(v.high));
-     last.low=Math.min(last.low,Number(v.low));
-     last.close=Number(v.close);
-     last.complete=false;
-    }else{
-     if(last)last.complete=true;
-     c.push({time:t,open:Number(v.open),high:Number(v.high),
-      low:Number(v.low),close:Number(v.close),complete:false});
-    }
-    data[symbol]=c.slice(-500);
-    $("updated").textContent=new Date().toLocaleTimeString("ro-RO");
-    $("current").textContent=nameOf(symbol);
-    scanGroup();
-    if(activeSignal?.symbol===symbol)drawChart(symbol);
-   }catch(e){}
-  };
-  es.onerror=()=>{
-   $("connection").textContent="Flux întrerupt. Se va relua la următoarea rotație.";
-   $("connection").className="status yellow";
-  };
+  const arr=r.candles||[];
+  if(!Array.isArray(arr)||arr.length<25){
+   $("progress").textContent=s.name+" · Date insuficiente.";
+   return;
+  }
+  candles[s.symbol]=arr.filter(x=>
+   Number.isFinite(Number(x.open))&&Number.isFinite(Number(x.high))&&
+   Number.isFinite(Number(x.low))&&Number.isFinite(Number(x.close))
+  ).map(x=>({...x,time:Number(x.time),open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close)}));
+
+  const a=analyse(candles[s.symbol]);
+  if(a&&a.direction){
+   showSignal(s.symbol,a);
+  }
+  if(signalPair===s.symbol&&a&&!a.direction){
+   signalPair=null;signalData=null;
+   markSignal(null);
+   $("pairname").textContent="Configurația s-a invalidat";
+   $("signal").textContent="Se continuă scanarea";
+   $("signal").className="yellow";
+  }
+  if(!signalPair){
+   chartPair=s.symbol;
+   $("pairname").textContent=s.name+" · analiză";
+   $("signal").textContent="Nu există configurație confirmată";
+   $("signal").className="yellow";
+   $("details").textContent="Preț: "+fmt(candles[s.symbol].at(-1).close);
+   draw(s.symbol);
+  }
  }catch(e){
-  addHistory(nameOf(symbol)+" · "+e.message);
+  $("progress").textContent=s.name+" · Eroare date: "+e.message;
  }
 }
 
-function closeStreams(){
- Object.values(streams).forEach(x=>x.close());
- streams={};
- $("active").textContent="0 / 5";
-}
-
-async function runGroup(){
- if(!running||!groups.length)return;
- closeStreams();
- activeSignal=null;
- $("pairname").textContent="Se verifică perechile...";
- $("signal").textContent="Căutare în curs...";
- $("signal").className="yellow";
- $("details").textContent="Scannerul verifică automat grupul curent.";
- $("chart").getContext("2d").clearRect(0,0,$("chart").width,$("chart").height);
-
- groupIndex=(groupIndex+groups.length)%groups.length;
- const group=groups[groupIndex];
- $("group").textContent=(groupIndex+1)+" / "+groups.length;
- $("progress").textContent="Se verifică automat: "+group.map(x=>x.name).join(", ");
- $("connection").textContent="Scanner activ. Se analizează grupul "+(groupIndex+1)+".";
- $("connection").className="status green";
- markPairs();
-
- for(const s of group){
-  if(!running)return;
-  await startOne(s.symbol);
-  $("active").textContent=Object.keys(streams).length+" / 5";
- }
+async function loop(){
  if(!running)return;
-
- rotation=setTimeout(async()=>{
-  if(!running)return;
-  await runGroup();
- },GROUP_SECONDS*1000);
+ await scanOne();
+ if(running)timer=setTimeout(loop,DELAY);
 }
 
 async function start(){
  if(running)return;
  $("start").disabled=true;
- if(!await loadSymbols()){
+ try{
+  await loadSymbols();
+  if("Notification" in window&&Notification.permission==="default"){
+   try{await Notification.requestPermission()}catch(e){}
+  }
+  running=true;index=0;
+  $("connection").textContent="Scanner activ.";
+  $("connection").className="status green";
+  loop();
+ }catch(e){
+  $("connection").textContent="Eroare: "+e.message;
+  $("connection").className="status red";
   $("start").disabled=false;
-  return;
  }
- running=true;
- if("Notification" in window&&Notification.permission==="default"){
-  try{await Notification.requestPermission()}catch(e){}
- }
- groupIndex=-1;
- await runGroup();
 }
 
 function stop(){
- running=false;
- clearTimeout(rotation);
- closeStreams();
+ running=false;clearTimeout(timer);
  $("start").disabled=false;
  $("connection").textContent="Scanner oprit.";
  $("connection").className="status yellow";
- $("progress").textContent="Scannerul este oprit.";
+ $("progress").textContent="Scanarea a fost oprită.";
 }
 
 $("start").onclick=start;
@@ -479,10 +408,11 @@ $("sound").onclick=()=>{
  $("sound").className="";
  beep();
 };
-window.addEventListener("resize",()=>{
- if(activeSignal)drawChart(activeSignal.symbol);
+window.addEventListener("resize",()=>{if(chartPair)draw(chartPair)});
+loadSymbols().catch(e=>{
+ $("connection").textContent="Server indisponibil: "+e.message;
+ $("connection").className="status red";
 });
-loadSymbols();
 </script>
 </body>
 </html>

@@ -210,7 +210,7 @@ function render(){
 async function startOne(symbol){
  try{
   const r=await getJSON("/api/candles?symbol="+encodeURIComponent(symbol)+"&tf=1m&limit=300");
-  if(!r.ok||!eligible(r))throw Error("Perechea nu mai îndeplinește filtrul 92%.");
+  if(!r.ok||r.market!=="otc"||r.broker!=="pocketoption"||r.payout?.active!==true||Number(r.payout?.value)!==92)throw Error("Perechea nu mai îndeplinește filtrul 92%.");
   data[symbol]=(r.candles||[]).filter(x=>Number.isFinite(x.close));
   const es=new EventSource(API+"/api/stream?symbol="+encodeURIComponent(symbol));
   streams[symbol]=es;
